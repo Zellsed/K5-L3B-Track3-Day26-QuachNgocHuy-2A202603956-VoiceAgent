@@ -1,7 +1,7 @@
-# Knowledge base mẫu — Voice Agent cơ bản
+# Knowledge base — Trợ lý học Voice Agent
 
 Mỗi mục bắt đầu bằng "## Câu hỏi". Phần bên dưới là câu trả lời mà agent được phép dùng.
-Học viên thay file này bằng tài liệu của domain mình chọn (tối thiểu 15 mục).
+Tài liệu nguồn cho trợ lý hỏi đáp về các khái niệm và pipeline Voice Agent.
 
 ## Voice agent là gì?
 Voice agent là hệ thống trò chuyện bằng giọng nói: nghe người dùng nói, hiểu ý định, có thể gọi công cụ để lấy thông tin, rồi trả lời lại bằng giọng nói theo thời gian thực.
@@ -32,3 +32,21 @@ Function calling cho phép LLM gọi công cụ như tra cứu tài liệu, ki�
 
 ## Pipecat là gì?
 Pipecat là framework mã nguồn mở bằng Python để xây dựng voice agent thời gian thực. Pipecat ghép các thành phần như transport, STT, LLM, TTS thành một pipeline và hỗ trợ nhiều nhà cung cấp dịch vụ khác nhau.
+
+## WebRTC có vai trò gì trong voice agent?
+WebRTC là transport đưa âm thanh từ micro của trình duyệt vào agent và đưa âm thanh trả lời trở lại loa. Starter chạy giao diện tại localhost:7860/client bằng SmallWebRTC, không cần server trung gian cho phiên thử nghiệm.
+
+## Knowledge base dùng để làm gì?
+Knowledge base là tài liệu nguồn để agent tra cứu trước khi trả lời câu hỏi kiến thức. Trong bài lab, file knowledge/faq.md được phân thành các mục heading cấp hai và tool search_knowledge trả về các mục liên quan.
+
+## Tool search_knowledge hoạt động thế nào?
+search_knowledge nhận câu hỏi, chuẩn hoá chữ thường và bỏ dấu tiếng Việt, sau đó xếp hạng các mục trong knowledge base bằng mức độ trùng khớp từ khoá. Chỉ các kết quả đạt KB_MIN_SCORE mới được trả về.
+
+## Vì sao agent phải từ chối câu hỏi ngoài tài liệu?
+Agent phải từ chối câu hỏi ngoài tài liệu vì mô hình không được tự bổ sung kiến thức không có trong nguồn đã kiểm chứng. Khi search_knowledge trả về found=false, agent nói chưa có thông tin trong tài liệu và gợi ý người dùng hỏi chủ đề thuộc phạm vi.
+
+## LLM temperature ảnh hưởng thế nào?
+LLM temperature điều chỉnh mức độ biến thiên khi tạo câu trả lời. Giá trị thấp, khoảng 0 đến 0.3, giúp câu trả lời ổn định và bám tài liệu hơn; giá trị cao có thể tự nhiên hơn nhưng tăng nguy cơ diễn giải ngoài nguồn.
+
+## ALLOW_INTERRUPTIONS dùng để làm gì?
+ALLOW_INTERRUPTIONS quyết định người dùng có thể nói chen khi bot đang phát âm thanh hay không. Khi đặt true, bot dừng để nhận lượt nói mới; khi đặt false, micro được bỏ qua trong lúc bot nói và phiên ổn định hơn trong môi trường nhiều tiếng ồn.
